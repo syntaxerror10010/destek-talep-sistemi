@@ -1,3 +1,0 @@
-STDLIB VALIDATION 5/5 OK - F1 olustur, F2 ara/filtre, F3 guncelle, F4 yorum, F5 stats mantigi sqlite3 ile dogrulandi.
-Sandbox'ta internet olmadigi icin Flask pip ile kurulamadi; tam pytest GitHub Actions CI'da calisir (ci.yml: pip install + pytest -v + docker build).
-6 test: test_health, test_create_ticket, test_create_ticket_validation, test_list_filter_and_search, test_update_status_and_comment, test_api_and_stats

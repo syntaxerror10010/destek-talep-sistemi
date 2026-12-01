@@ -1,6 +1,5 @@
-YZM6443 - Yusuf Uzun (2304040298) - 13. Musteri Destek Talep Sistemi
-1) GitHub Repo: https://github.com/YUSUF_UZUN_KULLANICI_ADIN/destek-talep-sistemi
-2) Kanban Board: https://github.com/users/YUSUF_UZUN_KULLANICI_ADIN/projects/1
-3) Cloud App (Render): https://destek-talep-sistemi-yusuf-uzun.onrender.com
-4) CI: https://github.com/YUSUF_UZUN_KULLANICI_ADIN/destek-talep-sistemi/actions
-NOT: Teslim oncesi 3 URL'yi gercek degerlerle degistir.
+YZM6443 - Yusuf Uzun - Müşteri Destek Talep Sistemi
+GitHub: https://github.com/syntaxerror10010/destek-talep-sistemi
+CI: https://github.com/syntaxerror10010/destek-talep-sistemi/actions
+Kanban: henüz doğrulanmadı
+Bulut uygulaması: henüz doğrulanmadı

@@ -153,7 +153,7 @@ def create_ticket():
     if "@" not in customer_email: return "Geçerli bir e-posta girin", 400
     now=datetime.now().strftime("%Y-%m-%d %H:%M")
     db=get_db()
-    cur=db.execute("INSERT INTO tickets (title,description,customer_name,customer_email,category,priority,status,assigned_to,created_at,updated_at) VALUES (?,?,?,?,?,'Açık','Atanmadı',?,?)",(title,description,customer_name,customer_email,category,priority,now,now))
+    cur=db.execute("INSERT INTO tickets (title,description,customer_name,customer_email,category,priority,status,assigned_to,created_at,updated_at) VALUES (?,?,?,?,?,?,'Açık','Atanmadı',?,?)",(title,description,customer_name,customer_email,category,priority,now,now))
     db.commit()
     logger.info(f"ticket created id={cur.lastrowid} title={title}")
     return redirect(url_for("detail", ticket_id=cur.lastrowid))
