@@ -2,7 +2,7 @@
 
 **Öğrenci:** Yusuf Uzun — **No:** 2304040298 — **Proje:** 13. Müşteri Destek Talep Sistemi  
 **Ders:** YZM6443 Modern Yazılım Mühendisliği: Bulut ve DevOps — 2026-2027 Güz  
-**Stack:** Python 3.11 + Flask + SQLite • Docker • GitHub Actions CI/CD • Render (PaaS)
+**Stack:** Python 3.11 + Flask + SQLite • Docker • GitHub Actions CI/CD • Render (planlanan PaaS)
 
 ## 5 Temel Fonksiyon
 | # | Fonksiyon | Nerede |
@@ -23,7 +23,7 @@
 
 ## Kurulum ve Çalıştırma
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/syntaxerror10010/destek-talep-sistemi.git
 cd destek-talep-sistemi
 python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -59,3 +59,6 @@ docker run -p 5000:5000 destek-talep-sistemi
 app.py  templates/  static/  tests/  docs/architecture.md
 Dockerfile  render.yaml  .github/workflows/ci.yml  kanban/
 ```
+
+## Mevcut durum ve sınırlar
+01.12.2026 tarihinde yerel testlerde 6 test başarılıdır. GitHub CI, Docker ve bulut dağıtımı ayrıca doğrulanmalıdır. SQLite yerel dosya kullanır; kalıcı disk olmadan bulutta yeniden dağıtım veya yeniden başlatma sonrasında veriler kaybolabilir. Uygulama eğitim amaçlıdır; kimlik doğrulama içermez ve gerçek kişisel verilerle kullanılmamalıdır.
