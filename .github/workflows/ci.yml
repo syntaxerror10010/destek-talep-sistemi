@@ -15,3 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t destek-talep-sistemi:test .
+      - name: Verify running container
+        run: |
+          docker run --detach --name destek-smoke --publish 127.0.0.1:5000:5000 destek-talep-sistemi:test
+          trap 'docker logs destek-smoke; docker rm -f destek-smoke' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused http://127.0.0.1:5000/health | tee health.json
+          python -c 'import json; assert json.load(open("health.json"))["status"] == "ok"'
