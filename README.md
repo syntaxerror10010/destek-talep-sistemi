@@ -2,7 +2,7 @@
 
 **Öğrenci:** Yusuf Uzun — **No:** 2304040298 — **Proje:** 13. Müşteri Destek Talep Sistemi  
 **Ders:** YZM6443 Modern Yazılım Mühendisliği: Bulut ve DevOps — 2026-2027 Güz  
-**Stack:** Python 3.11 + Flask + SQLite • Docker • GitHub Actions CI/CD • Render (planlanan PaaS)
+**Stack:** Python 3.11, Flask, SQLite, Docker, GitHub Actions ve PythonAnywhere.
 
 ## 5 Temel Fonksiyon
 | # | Fonksiyon | Nerede |
@@ -19,7 +19,7 @@
 - FR3: Yeni talep varsayılan `Açık` + `Atanmadı` olarak açılır.
 - FR4: Filtreler birbiriyle birleşir (arama + durum + öncelik + kategori).
 - FR5: Yorum boş olamaz, her yorum talebe bağlıdır.
-- FR6: `/health` her zaman `{"status":"ok"}` döner, Docker HEALTHCHECK bunu kullanır.
+- FR6: `/health` uygulama çalışırken HTTP 200 ve `status: ok` döndürür. Docker HEALTHCHECK bu uç noktayı kullanır.
 
 ## Kurulum ve Çalıştırma
 ```bash
@@ -50,9 +50,14 @@ docker run -p 5000:5000 destek-talep-sistemi
 - `GET /api/stats` → toplam, duruma ve önceliğe göre sayı
 
 ## Bağlantılar
-- GitHub Repo: `Project_Links.txt` dosyasına bakın (push sonrası doldurun)
-- Kanban Board: `Project_Links.txt` + `kanban/kanban_tasks.csv`
-- Cloud App (Render): `Project_Links.txt`
+- [Canlı uygulama](https://ysffuznn.pythonanywhere.com/)
+- [Bulut sağlık kontrolü](https://ysffuznn.pythonanywhere.com/health) ve [istatistik API'si](https://ysffuznn.pythonanywhere.com/api/stats)
+- [GitHub Projects panosu](https://github.com/users/syntaxerror10010/projects/2) ve [GitHub Actions](https://github.com/syntaxerror10010/destek-talep-sistemi/actions)
+
+## Bulut dağıtımı ve izleme
+PythonAnywhere Beginner planında GitHub'ın `main` dalı klonlandı. Python 3.11 ortamına `requirements.txt` kuruldu ve WSGI giriş noktası `from app import app as application` ile Flask'a bağlandı. Bir sürüm dağıtmak için ilgili commit alınır ve PythonAnywhere Web panelinden **Reload** çalıştırılır. GitHub Actions testleri ve Docker kontrolü ayrı bir iş akışında çalışır.
+
+Canlı ortamda sağlık yanıtı ve [örnek talep](https://ysffuznn.pythonanywhere.com/tickets/4) doğrulandı. Talep açılışı, durum değişikliği ve çözüm notu PythonAnywhere Web panelinin uygulama günlüklerinde gözlemlendi.
 
 ## Proje Yapısı
 ```
@@ -61,4 +66,4 @@ Dockerfile  render.yaml  .github/workflows/ci.yml  kanban/
 ```
 
 ## Mevcut durum ve sınırlar
-01.12.2026 tarihinde yerel testlerde 6 test başarılıdır. GitHub CI, Docker ve bulut dağıtımı ayrıca doğrulanmalıdır. SQLite yerel dosya kullanır; kalıcı disk olmadan bulutta yeniden dağıtım veya yeniden başlatma sonrasında veriler kaybolabilir. Uygulama eğitim amaçlıdır; kimlik doğrulama içermez ve gerçek kişisel verilerle kullanılmamalıdır.
+6 otomatik test geçti ve CI çalışan Docker konteynerinin `/health` yanıtını doğruladı. Canlı uygulamada SQLite verisi sunucuda kaynak klasörün dışında saklanır. Hosting hesabı veya veri dosyası silinirse veriler kaybolur. Uygulama eğitim amaçlıdır ve örnek verilerle kullanılır. PythonAnywhere ücretsiz web uygulamasının süresi hesap panelinden aylık olarak uzatılır.

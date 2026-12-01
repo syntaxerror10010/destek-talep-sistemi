@@ -1,5 +1,11 @@
-YZM6443 - Yusuf Uzun - Müşteri Destek Talep Sistemi
-GitHub: https://github.com/syntaxerror10010/destek-talep-sistemi
-CI: https://github.com/syntaxerror10010/destek-talep-sistemi/actions
-Kanban: henüz doğrulanmadı
-Bulut uygulaması: henüz doğrulanmadı
+GitHub deposu: https://github.com/syntaxerror10010/destek-talep-sistemi
+GitHub Projects: https://github.com/users/syntaxerror10010/projects/2
+CI testi ve image: https://github.com/syntaxerror10010/destek-talep-sistemi/actions/runs/46706925942
+Konteyner sağlık kontrolü: https://github.com/syntaxerror10010/destek-talep-sistemi/actions/runs/46709349851/job/142864388681#step:4:1
+Cloud uygulaması: https://ysffuznn.pythonanywhere.com/
+Bulut sağlık kontrolü: https://ysffuznn.pythonanywhere.com/health
+İstatistik API: https://ysffuznn.pythonanywhere.com/api/stats
+Bulut örnek talebi: https://ysffuznn.pythonanywhere.com/tickets/4
+Dağıtılan uygulama sürümü: https://github.com/syntaxerror10010/destek-talep-sistemi/commit/938c08caa464bde8ea4e1ea0f477358211503e93
+Pull request: https://github.com/syntaxerror10010/destek-talep-sistemi/pull/1
+Pull request: https://github.com/syntaxerror10010/destek-talep-sistemi/pull/2

@@ -1,14 +1,22 @@
-# Mimari ve Veri Modeli — Müşteri Destek Talep Sistemi
-## Mimari (Monolit, 3 Katman)
-Tarayici -> Flask (app.py) -> templates + static -> sqlite3 -> destek.db
-Neden: Kucuk, tek imajda tasinan, Render PaaS'ta sorunsuz calisan uygulama. Harici DB yok.
-## Veri Modeli
-tickets: id PK, title, description, customer_name, customer_email, category, priority, status, assigned_to, created_at, updated_at
-comments: id PK, ticket_id FK -> tickets(id) CASCADE, author, text, created_at
-Iliski: 1 talep -> N yorum.
-## Akislar
-F1 Form -> dogrulama -> INSERT -> detay. F2 Query param -> WHERE birlestirme -> ORDER BY id DESC. F3 Detay -> UPDATE. F4 Yorum -> INSERT. F5 /health + /api/stats + logging.
-## DevOps Akisi
-Git push -> GitHub Actions (pytest) -> Docker build test -> Render auto-deploy (main) -> /health -> Render Logs + /api/stats
-## Guvenlik
-Parametreli sorgular. Kimlik dogrulama ders kapsami disi. Secret yok, DB repo'ya eklenmez.
+# Mimari ve Veri Modeli
+
+Uygulama tek bir Flask servisidir. Tarayıcının gönderdiği istekleri `app.py` işler. Jinja şablonları HTML, API uç noktaları JSON üretir. Talepler ve yorumlar SQLite dosyasında saklanır.
+
+| Tablo | Temel alanlar |
+| --- | --- |
+| `tickets` | `id`, başlık, açıklama, müşteri adı ve e-posta, kategori, öncelik, durum, atanan kişi, oluşturma ve güncelleme zamanı |
+| `comments` | `id`, `ticket_id`, yazar, metin ve oluşturma zamanı |
+
+Bir talebin birden çok yorumu olabilir. `comments.ticket_id`, `tickets.id` alanına başvurur. Sorgular parametreli çalışır. Geliştirme ve demo ortamında müşteri bilgileri örnek veridir.
+
+## İş akışları
+
+- F1. Form doğrulanır, talep `Açık` durumuyla oluşturulur ve detay sayfası açılır.
+- F2. Arama metni, kategori, durum ve öncelik filtreleri liste sorgusuna uygulanır.
+- F3. Durum, öncelik ve atama güncellenir.
+- F4. Yorum veya çözüm notu talep detayında listelenir.
+- F5. Özet sayaçları, `/api/stats`, `/health` ve uygulama günlükleri izlemeyi sağlar.
+
+## DevOps ve PaaS
+
+GitHub Actions, push ve pull request olaylarında altı testi çalıştırır. Docker işi imajı oluşturur, konteyneri başlatır ve `/health` yanıtını doğrular. PythonAnywhere canlı servisi `main` dalından klonlanan kodu Python 3.11 ve uWSGI ile çalıştırır. Bir sürümü dağıtmak için ilgili commit alınır ve PythonAnywhere Web panelinde uygulama yeniden yüklenir. SQLite dosyası `DATABASE_PATH` ile sunucudaki kaynak kod klasörünün dışına alınmıştır.
